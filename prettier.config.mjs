@@ -1,2 +1,3 @@
 /** @type {import("prettier").Config} */
-export default { plugins: ["prettier-plugin-tailwindcss"], printWidth: 100 };
+const config = { plugins: ["prettier-plugin-tailwindcss"], printWidth: 100 };
+export default config;

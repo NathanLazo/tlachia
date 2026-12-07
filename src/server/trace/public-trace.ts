@@ -71,7 +71,7 @@ export async function getPublicTrace(db: DbOrTx, rawCode: string) {
       chainHead: animal.chainHead,
       eventCount: animal.eventCount,
       origin: animal.originOrg,
-      assetAddress: pda.asset(animal.tagHash).toBase58(),
+      assetAddress: (await pda.asset(animal.tagHash)).toBase58(),
     },
     events: animal.events.map((e) => {
       const payload = (e.payload ?? {}) as Record<string, unknown>;

@@ -1,5 +1,5 @@
 import "server-only";
-import { Prisma } from "@prisma/client";
+import { type Prisma } from "@prisma/client";
 import { toDateKey } from "~/lib/date-key";
 import type { TraceStage } from "~/lib/trace/stages";
 

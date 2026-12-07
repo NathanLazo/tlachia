@@ -1,9 +1,13 @@
 import "server-only";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient, type Prisma } from "@prisma/client";
 import { env } from "~/env";
 
 const createClient = () =>
-  new PrismaClient({ log: env.NODE_ENV === "development" ? ["warn", "error"] : ["error"] });
+  new PrismaClient({
+    adapter: new PrismaPg({ connectionString: env.DATABASE_URL }),
+    log: env.NODE_ENV === "development" ? ["warn", "error"] : ["error"],
+  });
 
 const globalForPrisma = globalThis as unknown as { prisma?: ReturnType<typeof createClient> };
 

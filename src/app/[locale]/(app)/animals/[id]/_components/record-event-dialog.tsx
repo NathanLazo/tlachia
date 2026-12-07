@@ -3,8 +3,8 @@
 import { ArrowRight, ChevronLeft } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useMemo, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { FlagList } from "~/components/trace/flag-list";
 import { StageBadge } from "~/components/trace/stage-badge";
@@ -58,25 +58,27 @@ export function RecordEventDialog({ open, onOpenChange, animal, history }: { ope
   const [occurredAt, setOccurredAt] = useState(localNow);
   const idempotencyKey = useMemo(() => (def ? crypto.randomUUID() : ""), [def]);
   const form = useForm<FormValues>({ defaultValues: {} });
-  const values = form.watch();
+  const values = useWatch({ control: form.control });
 
-  useEffect(() => {
-    if (!open) {
+  // Every close path goes through here, so state resets without an effect.
+  const setOpen = (o: boolean) => {
+    if (!o) {
       setDef(null);
       form.reset({});
     }
-  }, [open, form]);
+    onOpenChange(o);
+  };
 
   const handoff = def ? transfersCustody(def.type as TraceEventType) : false;
-  const kinds = def ? acceptedReceiverKinds(def.type as TraceEventType, animal.stage) : [];
+  const kinds = useMemo(() => (def ? acceptedReceiverKinds(def.type as TraceEventType, animal.stage) : []), [def, animal.stage]);
   const directory = api.organization.directory.useQuery({ kinds: [...kinds] }, { enabled: open && handoff });
-  const organizations = directory.data?.result ?? [];
+  const organizations = useMemo(() => directory.data?.result ?? [], [directory.data?.result]);
 
   // Live preview: the same pure rules the server runs.
   const preview = useMemo(() => {
     if (!def) return null;
     const type = def.type as TraceEventType;
-    const payload = toPayload(def, values);
+    const payload = toPayload(def, values as FormValues);
     const receiver = organizations.find((o) => o.id === payload.receiverOrganizationId);
     const receiverKind = receiver?.kind as OrganizationKind | undefined;
     const rules = evaluateRules({
@@ -99,7 +101,7 @@ export function RecordEventDialog({ open, onOpenChange, animal, history }: { ope
       }
       toast.success(t("success", { title: tt(`forms.${res.result.type}.title`) }));
       await Promise.all([utils.animals.byId.invalidate({ id: animal.id }), utils.animals.events.invalidate({ id: animal.id }), utils.overview.invalidate()]);
-      onOpenChange(false);
+      setOpen(false);
     },
     onError: (e) => toast.error(tc(`errors.codes.${mutationCode(e)}`)),
   });
@@ -129,7 +131,7 @@ export function RecordEventDialog({ open, onOpenChange, animal, history }: { ope
   const slide = reduce ? {} : { initial: { opacity: 0, x: 12 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -12 }, transition: { duration: 0.18 } };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent size="xl">
         <form onSubmit={submit} className="flex min-h-0 flex-col" noValidate>
           <DialogChrome
@@ -215,7 +217,7 @@ export function RecordEventDialog({ open, onOpenChange, animal, history }: { ope
               </Button>
             )}
             <div className="flex gap-2">
-              <Button type="button" variant="ghost" size="sm" onClick={() => onOpenChange(false)}>{tc("actions.cancel")}</Button>
+              <Button type="button" variant="ghost" size="sm" onClick={() => setOpen(false)}>{tc("actions.cancel")}</Button>
               {def && (
                 <Button type="submit" variant="primary" size="sm" pending={record.isPending} disabled={!!preview?.errors.length}>
                   {t("submit")}

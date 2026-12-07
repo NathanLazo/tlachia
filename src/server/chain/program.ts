@@ -20,30 +20,32 @@ const IX = {
 };
 const ASSET_DISCRIMINATOR = discriminator("account", "Asset");
 
+const derive = async (seeds: Uint8Array[]) => (await PublicKey.findProgramAddress(seeds, programId()))[0];
+const utf8 = (s: string) => new TextEncoder().encode(s);
+
+/** PDA derivation is async in web3.js v3 (WebCrypto). */
 export const pda = {
-  registry: () => PublicKey.findProgramAddressSync([Buffer.from("registry")], programId())[0],
-  operator: (signer: PublicKey) =>
-    PublicKey.findProgramAddressSync([Buffer.from("operator"), signer.toBuffer()], programId())[0],
-  asset: (tagHashHex: string) =>
-    PublicKey.findProgramAddressSync([Buffer.from("asset"), Buffer.from(fromHex(tagHashHex))], programId())[0],
+  registry: () => derive([utf8("registry")]),
+  operator: (signer: PublicKey) => derive([utf8("operator"), signer.toBytes()]),
+  asset: (tagHashHex: string) => derive([utf8("asset"), fromHex(tagHashHex)]),
 };
 
-export function registerAssetIx(signer: PublicKey, tagHashHex: string, custodianHex: string) {
+export async function registerAssetIx(signer: PublicKey, tagHashHex: string, custodianHex: string) {
   const data = Buffer.concat([IX.registerAsset, Buffer.from(fromHex(tagHashHex)), Buffer.from(fromHex(custodianHex))]);
   return new TransactionInstruction({
     programId: programId(),
     data,
     keys: [
-      { pubkey: pda.registry(), isSigner: false, isWritable: true },
-      { pubkey: pda.operator(signer), isSigner: false, isWritable: false },
-      { pubkey: pda.asset(tagHashHex), isSigner: false, isWritable: true },
+      { pubkey: await pda.registry(), isSigner: false, isWritable: true },
+      { pubkey: await pda.operator(signer), isSigner: false, isWritable: false },
+      { pubkey: await pda.asset(tagHashHex), isSigner: false, isWritable: true },
       { pubkey: signer, isSigner: true, isWritable: true },
       { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
     ],
   });
 }
 
-export function appendEventIx(
+export async function appendEventIx(
   signer: PublicKey,
   args: { tagHash: string; index: number; eventHash: string; nextStage: number; custodian: string },
 ) {
@@ -60,9 +62,9 @@ export function appendEventIx(
     programId: programId(),
     data,
     keys: [
-      { pubkey: pda.registry(), isSigner: false, isWritable: false },
-      { pubkey: pda.operator(signer), isSigner: false, isWritable: false },
-      { pubkey: pda.asset(args.tagHash), isSigner: false, isWritable: true },
+      { pubkey: await pda.registry(), isSigner: false, isWritable: false },
+      { pubkey: await pda.operator(signer), isSigner: false, isWritable: false },
+      { pubkey: await pda.asset(args.tagHash), isSigner: false, isWritable: true },
       { pubkey: signer, isSigner: true, isWritable: false },
     ],
   });
@@ -81,7 +83,8 @@ export type OnChainAsset = {
 };
 
 /** Layout: disc(8) registry(32) tag_hash(32) custodian(32) head(32) event_count(u64) stage(u8) created(i64) updated(i64) last_operator(32) bump(u8) */
-export function decodeAsset(address: PublicKey, data: Buffer): OnChainAsset | null {
+export function decodeAsset(address: PublicKey, bytes: Uint8Array): OnChainAsset | null {
+  const data = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   if (data.length < 8 + 32 * 4 + 8 + 1 + 8 + 8 + 32 + 1) return null;
   if (!data.subarray(0, 8).equals(ASSET_DISCRIMINATOR)) return null;
   let o = 8 + 32;

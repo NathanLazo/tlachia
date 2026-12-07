@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 
@@ -74,10 +74,11 @@ function Terrain({ animate }: { animate: boolean }) {
     [],
   );
   useFrame((state, dt) => {
-    if (!mat.current) return;
-    if (animate) uniforms.uTime.value += dt;
+    const u = mat.current?.uniforms;
+    if (!u) return;
+    if (animate) u.uTime!.value += dt;
     pointer.current.lerp(state.pointer, 0.04);
-    uniforms.uPointer.value.copy(pointer.current);
+    (u.uPointer!.value as THREE.Vector2).copy(pointer.current);
   });
   return (
     <mesh rotation={[-Math.PI / 2.35, 0, 0]} position={[0, -2.2, -4]}>
@@ -147,9 +148,8 @@ function Chain({ animate }: { animate: boolean }) {
 }
 
 function Rig() {
-  const { camera } = useThree();
-  useFrame((state) => {
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, state.pointer.x * 0.6, 0.03);
+  useFrame(({ camera, pointer }) => {
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, pointer.x * 0.6, 0.03);
     camera.lookAt(0, 0, 0);
   });
   return null;

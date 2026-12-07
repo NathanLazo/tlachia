@@ -6,6 +6,8 @@
  * Run: pnpm db:seed   (password for every demo user: tlachia-demo)
  */
 import { PrismaClient, type OrganizationKind, type Prisma } from "@prisma/client";
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 import { nextStage, transfersCustody } from "../src/lib/trace/flow";
 import { payloadSchema, type TraceEventType } from "../src/lib/trace/forms";
@@ -13,7 +15,7 @@ import { chainHead, eventHashOf, genesisHead, tagHashOf } from "../src/lib/trace
 import { evaluateRules } from "../src/lib/trace/rules";
 import type { TraceStage } from "../src/lib/trace/stages";
 
-const db = new PrismaClient();
+const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 const DAY = 86_400_000;
 const at = (daysAgo: number) => new Date(Date.now() - daysAgo * DAY);
 

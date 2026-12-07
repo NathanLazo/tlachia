@@ -4,7 +4,7 @@ Trazabilidad de ganado bovino **del arete al anaquel**, con integridad anclada e
 *Tlachia* — "observar" en náhuatl.
 
 ```
-Next.js 15 (App Router) · tRPC 11 · Prisma 6 + PostgreSQL · Auth.js v5 · Zod 4
+Next.js 16 (App Router) · tRPC 11 · Prisma 7 (driver adapter `pg`) + PostgreSQL · Auth.js v5 · Zod 4 · Node 26 · pnpm 12
 next-intl (es/en) · Tailwind 4 · motion · three.js (r3f) · Anchor 0.31 (Rust) · @solana/web3.js
 ```
 

@@ -2,7 +2,7 @@
 
 import { Camera, ScanLine } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "~/i18n/navigation";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
@@ -26,10 +26,12 @@ export function QrScanner() {
   const router = useRouter();
   const video = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(false);
-  const [supported, setSupported] = useState(true);
+  const supported = useSyncExternalStore(
+    () => () => {},
+    () => !!window.BarcodeDetector,
+    () => true,
+  );
   const [manual, setManual] = useState("");
-
-  useEffect(() => setSupported(typeof window !== "undefined" && !!window.BarcodeDetector), []);
 
   useEffect(() => {
     if (!active || !window.BarcodeDetector) return;

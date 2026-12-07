@@ -49,7 +49,7 @@ async function anchorAnimal(db: Db, animalId: string) {
     let onChain = await readAsset(animal.tagHash);
     if (!onChain) {
       const custodian = await orgHashOf(animal.originOrgId);
-      await send((signer) => [registerAssetIx(signer, animal.tagHash, custodian)]);
+      await send(async (signer) => [await registerAssetIx(signer, animal.tagHash, custodian)]);
       onChain = await readAsset(animal.tagHash);
     }
     let count = onChain?.eventCount ?? 0;
@@ -66,8 +66,8 @@ async function anchorAnimal(db: Db, animalId: string) {
       }
       if (event.index > count) break; // gap: an earlier event is not anchored yet
       const custodian = await orgHashOf(event.custodianOrgId);
-      const { signature, slot } = await send((signer) => [
-        appendEventIx(signer, {
+      const { signature, slot } = await send(async (signer) => [
+        await appendEventIx(signer, {
           tagHash: animal.tagHash,
           index: event.index,
           eventHash: event.hash,

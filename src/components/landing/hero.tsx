@@ -4,7 +4,7 @@ import { ArrowRight, ScanLine } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Button } from "~/components/ui/button";
 import { Link } from "~/i18n/navigation";
 
@@ -28,14 +28,20 @@ function HashTicker() {
   );
 }
 
+const noop = () => () => {};
+let webglCache: boolean | undefined;
+function hasWebgl() {
+  if (webglCache === undefined) {
+    const c = document.createElement("canvas");
+    webglCache = !!(c.getContext("webgl2") ?? c.getContext("webgl"));
+  }
+  return webglCache;
+}
+
 export function Hero() {
   const t = useTranslations("Landing.hero");
   const reduce = useReducedMotion() ?? false;
-  const [webgl, setWebgl] = useState(false);
-  useEffect(() => {
-    const c = document.createElement("canvas");
-    setWebgl(!!(c.getContext("webgl2") ?? c.getContext("webgl")));
-  }, []);
+  const webgl = useSyncExternalStore(noop, hasWebgl, () => false);
 
   const rise = (delay: number) => (reduce ? {} : { initial: { opacity: 0, y: 14 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] as const } });
 
