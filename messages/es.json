@@ -1,0 +1,717 @@
+{
+  "Meta": {
+    "title": "Tlachia — Trazabilidad de ganado en blockchain",
+    "description": "Del rancho al anaquel: cada evento de la cadena de suministro, encadenado con sha256 y anclado en Solana."
+  },
+  "NotFound": {
+    "title": "No encontramos esta página",
+    "description": "El enlace puede estar roto o la página ya no existe.",
+    "cta": "Volver al inicio"
+  },
+  "Common": {
+    "loading": "Cargando…",
+    "actions": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "retry": "Reintentar",
+      "create": "Crear",
+      "close": "Cerrar",
+      "copy": "Copiar",
+      "back": "Volver"
+    },
+    "pagination": {
+      "range": "{from}–{to} de {total}",
+      "page": "{page} / {pages}",
+      "pageSize": "Filas por página",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "errors": {
+      "generic": "Algo salió mal. Intenta de nuevo.",
+      "codes": {
+        "UNAUTHORIZED": "Inicia sesión para continuar.",
+        "FORBIDDEN": "No tienes permiso para esta acción.",
+        "NOT_FOUND": "No encontrado.",
+        "VALIDATION_ERROR": "Revisa los datos del formulario.",
+        "CONFLICT": "El registro ya existe o cambió.",
+        "INTERNAL_ERROR": "Error interno. Intenta más tarde.",
+        "UNKNOWN_ERROR": "Error inesperado.",
+        "TRACE_EVENT_NOT_ALLOWED": "Este evento no aplica en la etapa actual.",
+        "TRACE_RULE_VIOLATION": "El evento viola una regla de cumplimiento",
+        "TRACE_CONCURRENT_MODIFICATION": "Otra persona registró un evento al mismo tiempo. Reintenta.",
+        "TRACE_EAR_TAG_TAKEN": "Ese arete ya está registrado.",
+        "TRACE_ANIMAL_CLOSED": "El producto ya se vendió; su historia está cerrada.",
+        "TRACE_RECEIVER_NOT_FOUND": "La organización receptora no existe.",
+        "AUTH_EMAIL_TAKEN": "Ese correo ya tiene cuenta.",
+        "ORG_SLUG_TAKEN": "Ese identificador ya existe.",
+        "ORG_MEMBER_NOT_FOUND": "No hay una cuenta con ese correo.",
+        "ORG_LAST_OWNER": "La organización necesita al menos un propietario.",
+        "CHAIN_UNAVAILABLE": "Blockchain no configurada."
+      }
+    }
+  },
+  "Shell": {
+    "navLabel": "Navegación",
+    "toggleSidebar": "Mostrar u ocultar barra lateral (⌘B)",
+    "nav": {
+      "overview": "Resumen",
+      "animals": "Animales",
+      "events": "Eventos",
+      "organization": "Organización",
+      "scan": "Escanear"
+    },
+    "ledgerOnline": "Ledger en línea · sha256 → Solana",
+    "theme": "Tema",
+    "language": "Idioma",
+    "signOut": "Cerrar sesión"
+  },
+  "Overview": {
+    "title": "Resumen",
+    "description": "Últimos {days} días de tu cadena de suministro.",
+    "cta": "Registrar animal",
+    "kpis": {
+      "custody": "En custodia",
+      "custodyDetail": "{total} visibles en tu cadena",
+      "events": "Eventos",
+      "flagged": "Con alertas",
+      "anchored": "Anclado en Solana",
+      "anchoredDetail": "{pending} pendientes · {failed} fallidos"
+    },
+    "hints": {
+      "custody": "Animales cuya custodia actual es tu organización. Fuente: Animales.",
+      "events": "Eventos registrados por tu organización en el periodo. Fuente: Eventos.",
+      "flagged": "Eventos con banderas de cumplimiento (cadena de frío, retiro, rendimiento). Fuente: Eventos › alertas.",
+      "anchored": "Porcentaje de eventos cuyo hash ya está en la cuenta Asset en Solana.",
+      "activity": "Eventos por día; los puntos marcan alertas.",
+      "herd": "Animales visibles para ti por etapa actual."
+    },
+    "activity": {
+      "title": "Actividad",
+      "description": "Eventos registrados por día",
+      "empty": "Sin eventos en el periodo."
+    },
+    "herd": {
+      "title": "Hato por etapa"
+    },
+    "recent": {
+      "title": "Últimos eventos",
+      "all": "Ver todos",
+      "empty": "Registra tu primer animal para empezar la cadena."
+    }
+  },
+  "Animals": {
+    "title": "Animales",
+    "search": "Buscar por arete o raza…",
+    "filters": {
+      "stage": "Etapa",
+      "anchor": "Anclaje"
+    },
+    "actions": {
+      "create": "Registrar animal"
+    },
+    "table": {
+      "earTag": "Arete",
+      "breed": "Raza",
+      "stage": "Etapa",
+      "custodian": "Custodio",
+      "events": "Eventos",
+      "anchor": "Blockchain",
+      "updated": "Actualizado"
+    },
+    "empty": {
+      "title": "Aún no hay animales",
+      "description": "Da de alta el primer arete para iniciar su historia."
+    },
+    "emptyFiltered": {
+      "title": "Sin resultados",
+      "description": "Prueba otros filtros o limpia la búsqueda."
+    },
+    "create": {
+      "title": "Alta de animal",
+      "description": "Crea el bloque génesis de su cadena.",
+      "submit": "Registrar",
+      "success": "Animal registrado",
+      "fields": {
+        "earTag": "Arete (SINIIGA)",
+        "breed": "Raza",
+        "sex": "Sexo",
+        "birthDate": "Fecha de nacimiento"
+      },
+      "hints": {
+        "earTag": "10 dígitos SINIIGA o 6–20 caracteres alfanuméricos."
+      }
+    },
+    "detail": {
+      "back": "Animales",
+      "born": "nació {date}",
+      "record": "Registrar evento",
+      "timeline": "Historia",
+      "timelineDescription": "{count, plural, one {# evento encadenado} other {# eventos encadenados}}",
+      "noEvents": "Sin eventos.",
+      "summary": "Resumen",
+      "custodian": "Custodio",
+      "origin": "Origen",
+      "registered": "Alta",
+      "events": "Eventos",
+      "anchor": "Blockchain",
+      "head": "Head",
+      "qr": "Código QR",
+      "qrDescription": "Enlace público de trazabilidad.",
+      "openPublic": "Abrir vista pública",
+      "packages": "Empaques"
+    }
+  },
+  "Events": {
+    "title": "Eventos",
+    "search": "Arete, hash u organización…",
+    "filters": {
+      "module": "Módulo",
+      "anchor": "Anclaje",
+      "flagged": "Alertas",
+      "flaggedOnly": "Solo con alertas"
+    },
+    "table": {
+      "event": "Evento",
+      "animal": "Animal",
+      "stage": "Etapa",
+      "organization": "Organización",
+      "flags": "Alertas",
+      "anchor": "Blockchain",
+      "occurredAt": "Fecha"
+    },
+    "empty": {
+      "title": "El ledger está vacío",
+      "description": "Los eventos que registres aparecerán aquí, encadenados."
+    },
+    "emptyFiltered": "Ningún evento coincide con los filtros."
+  },
+  "Composer": {
+    "title": "Registrar evento",
+    "description": "Elige el módulo y el tipo de evento.",
+    "none": "No hay eventos disponibles en esta etapa.",
+    "occurredAt": "Fecha y hora del evento",
+    "preview": "Vista previa",
+    "handoff": "transfiere custodia",
+    "blocked": "No se puede registrar",
+    "change": "Cambiar tipo",
+    "submit": "Registrar y encadenar",
+    "success": "{title} encadenado"
+  },
+  "Organization": {
+    "members": {
+      "title": "Miembros",
+      "description": "Quién puede registrar eventos en nombre de tu organización.",
+      "add": "Agregar miembro",
+      "addDescription": "La persona debe tener una cuenta en Tlachia.",
+      "email": "Correo",
+      "role": "Rol",
+      "remove": "Quitar",
+      "you": "Tú",
+      "added": "Miembro agregado",
+      "updated": "Rol actualizado",
+      "removed": "Miembro eliminado"
+    }
+  },
+  "Scan": {
+    "title": "Verifica tu producto",
+    "description": "Escanea el QR del empaque o escribe el código.",
+    "start": "Activar cámara",
+    "unsupported": "Cámara no compatible",
+    "manual": "TL-XXXX-XXXX o arete",
+    "go": "Ver"
+  },
+  "Auth": {
+    "quote": "“Lo que no se puede verificar, no se puede confiar.”",
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo",
+      "password": "Contraseña",
+      "organizationName": "Nombre de la organización",
+      "organizationKind": "Tipo",
+      "registryKey": "Clave oficial"
+    },
+    "hints": {
+      "password": "Mínimo 8 caracteres."
+    },
+    "login": {
+      "title": "Entrar",
+      "description": "Accede al panel de tu organización.",
+      "submit": "Entrar",
+      "failed": "Correo o contraseña incorrectos.",
+      "noAccount": "¿No tienes cuenta?",
+      "signup": "Crear una"
+    },
+    "signup": {
+      "title": "Crear cuenta",
+      "description": "Tu organización es un eslabón de la cadena.",
+      "you": "Tú",
+      "organization": "Organización",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "login": "Entrar"
+    }
+  },
+  "PublicTrace": {
+    "eyebrow": "Trazabilidad verificada",
+    "scanAnother": "Escanear otro",
+    "notFound": "No hay un producto con el código {code}.",
+    "expires": "caduca {date}",
+    "history": "Historia · {count} eventos",
+    "privacy": "Datos personales (conductores, médicos, placas) se ocultan, pero forman parte del hash verificado."
+  },
+  "Landing": {
+    "nav": {
+      "modules": "Módulos",
+      "chain": "Blockchain",
+      "verify": "Verificar",
+      "contact": "Contacto",
+      "login": "Entrar",
+      "start": "Comenzar"
+    },
+    "hero": {
+      "eyebrow": "Trazabilidad de ganado · Solana",
+      "title": "Cada corte, con su historia probada.",
+      "subtitle": "Del arete al anaquel: registra cada etapa de la cadena de suministro y ánclala en blockchain. Cualquiera puede verificarla con un QR.",
+      "primary": "Comenzar",
+      "secondary": "Verificar un producto"
+    },
+    "modules": {
+      "eyebrow": "Módulos",
+      "title": "Seis etapas, un solo ledger.",
+      "description": "Cada etapa tiene formularios propios, reglas de cumplimiento y traspaso de custodia entre organizaciones.",
+      "items": {
+        "REGISTRATION": "Alta SINIIGA del arete, raza, sexo, origen UPP y características.",
+        "BREEDING": "Alimentación, pesajes, vacunas y tratamientos con periodo de retiro.",
+        "TRANSPORT": "Guía de movilización, vehículo, temperatura y condición a la llegada.",
+        "SLAUGHTER": "Sacrificio TIF, clasificación de canal, pH y cámara fría.",
+        "PROCESSING": "Cortes, deshuese, rendimiento cárnico, inyección y empaque con QR.",
+        "RETAIL": "Recepción, exhibición y venta al consumidor final."
+      }
+    },
+    "chain": {
+      "eyebrow": "Blockchain",
+      "title": "Una cadena de hashes por animal.",
+      "description": "Guardamos los datos completos en PostgreSQL y solo el head de la cadena en Solana: costo constante, privacidad intacta y alteraciones imposibles de ocultar.",
+      "steps": {
+        "record": {
+          "title": "Registra",
+          "body": "Formularios validados con reglas de negocio: retiro de fármacos, cadena de frío, rendimiento."
+        },
+        "hash": {
+          "title": "Encadena",
+          "body": "Cada evento se serializa canónicamente y se encadena con sha256 al anterior."
+        },
+        "anchor": {
+          "title": "Ancla",
+          "body": "Un programa Anchor en Solana actualiza el head por animal; el orden lo garantiza el índice."
+        }
+      }
+    },
+    "verify": {
+      "eyebrow": "Verificar",
+      "title": "Pregúntale a la carne de dónde viene.",
+      "description": "Escribe el código del empaque o el arete. Tu navegador recalcula la cadena y la compara con Solana.",
+      "placeholder": "TL-XXXX-XXXX",
+      "submit": "Verificar"
+    },
+    "contact": {
+      "eyebrow": "Contacto",
+      "title": "Conecta tu cadena de suministro.",
+      "description": "Ranchos, rastros TIF, empacadoras y retail. Cuéntanos tu operación.",
+      "fields": {
+        "name": "Nombre",
+        "email": "Correo",
+        "phone": "Teléfono",
+        "country": "País",
+        "message": "Mensaje",
+        "terms": "Acepto el aviso de privacidad."
+      },
+      "submit": "Enviar",
+      "sent": "Gracias. Te responderemos pronto.",
+      "newsletter": {
+        "placeholder": "tu@correo.com",
+        "submit": "Suscribirme",
+        "done": "Suscripción confirmada"
+      }
+    },
+    "footer": {
+      "tagline": "Tlachia — “observar” en náhuatl."
+    }
+  },
+  "Trace": {
+    "stages": {
+      "REGISTRATION": "Registro",
+      "BREEDING": "Crianza",
+      "TRANSPORT": "Transporte",
+      "SLAUGHTER": "Rastro",
+      "PROCESSING": "Empaquetado",
+      "RETAIL": "Exhibición",
+      "SOLD": "Vendido"
+    },
+    "modules": {
+      "registry": "Registro",
+      "breeding": "Crianza",
+      "health": "Sanidad",
+      "transport": "Transporte",
+      "slaughter": "Rastro",
+      "processing": "Empaquetado",
+      "logistics": "Logística en frío",
+      "retail": "Exhibición"
+    },
+    "anchor": {
+      "PENDING": "Pendiente",
+      "ANCHORED": "Anclado",
+      "FAILED": "Fallido",
+      "SKIPPED": "Omitido"
+    },
+    "sex": {
+      "MALE": "Macho",
+      "FEMALE": "Hembra"
+    },
+    "orgKinds": {
+      "RANCH": "Rancho (UPP)",
+      "TRANSPORT": "Transportista",
+      "SLAUGHTERHOUSE": "Rastro TIF",
+      "PACKER": "Empacadora",
+      "RETAIL": "Retail / carnicería",
+      "REGULATOR": "Autoridad"
+    },
+    "roles": {
+      "OWNER": "Propietario",
+      "ADMIN": "Administrador",
+      "OPERATOR": "Operador",
+      "AUDITOR": "Auditor"
+    },
+    "units": {
+      "kg": "kg",
+      "celsius": "°C",
+      "ml": "ml",
+      "percent": "%",
+      "ph": "pH",
+      "days": "días",
+      "units": "pzas"
+    },
+    "common": {
+      "yes": "Sí",
+      "no": "No",
+      "optional": "opcional",
+      "choose": "Selecciona…",
+      "choosePartner": "Selecciona organización…",
+      "partner": "Socio de la cadena",
+      "payload": {
+        "earTag": "Arete",
+        "breed": "Raza",
+        "sex": "Sexo",
+        "birthDate": "Nacimiento"
+      }
+    },
+    "verify": {
+      "title": "Verificación de integridad",
+      "verified": "Integridad verificada",
+      "replay": "Cadena recalculada en tu navegador ({count} hashes)",
+      "onChain": "Head en Solana coincide · {anchored} de {total} eventos anclados",
+      "notAnchored": "Aún no anclado en Solana",
+      "chainOff": "Blockchain no configurada en este entorno"
+    },
+    "validation": {
+      "INVALID": "Valor inválido",
+      "REQUIRED": "Requerido",
+      "INVALID_EAR_TAG": "Arete inválido",
+      "INVALID_DATE": "Fecha inválida",
+      "INVALID_DATETIME": "Fecha y hora inválidas",
+      "FUTURE_DATE": "No puede ser futura",
+      "FUTURE_DATETIME": "No puede ser futura",
+      "PERIOD_END_BEFORE_START": "El fin es anterior al inicio",
+      "BONE_EXCEEDS_INPUT": "El hueso no puede superar la entrada",
+      "OUTPUT_EXCEEDS_INPUT": "La salida no puede superar la entrada",
+      "EXIT_BEFORE_ENTRY": "La salida es anterior a la entrada"
+    },
+    "rules": {
+      "errors": {
+        "ALREADY_SLAUGHTERED": "El animal ya fue sacrificado",
+        "NOT_SLAUGHTERED": "Primero registra el sacrificio",
+        "WITHDRAWAL_PERIOD_ACTIVE": "Periodo de retiro de fármaco activo",
+        "DEAD_ANIMAL_CANNOT_ENTER_FOOD_CHAIN": "Un animal muerto no puede entrar a la cadena alimentaria",
+        "CARCASS_EXCEEDS_LIVE_WEIGHT": "La canal pesa más que el animal vivo",
+        "RECEIVER_KIND_NOT_ALLOWED": "Ese tipo de organización no puede recibir en esta etapa",
+        "RECEIVER_IS_CUSTODIAN": "El receptor ya es el custodio"
+      },
+      "flags": {
+        "COLD_CHAIN_BREACH": "Ruptura de cadena de frío",
+        "HEAT_STRESS": "Estrés térmico",
+        "ANIMAL_INJURED": "Animal lesionado",
+        "DEAD_ON_ARRIVAL": "Muerto a la llegada",
+        "LOW_YIELD": "Rendimiento bajo",
+        "LOW_DRESSING": "Rendimiento en canal bajo",
+        "SEAL_BROKEN": "Sello violado"
+      }
+    },
+    "options": {
+      "feedType": {
+        "PASTURE": "Pastoreo",
+        "FORAGE": "Forraje",
+        "SILAGE": "Ensilado",
+        "CONCENTRATE": "Concentrado",
+        "MIXED": "Ración mixta"
+      },
+      "weighMethod": {
+        "SCALE": "Báscula",
+        "TAPE": "Cinta zoométrica"
+      },
+      "route": {
+        "IM": "Intramuscular",
+        "SC": "Subcutánea",
+        "ID": "Intradérmica",
+        "ORAL": "Oral",
+        "NASAL": "Intranasal",
+        "TOPICAL": "Tópica"
+      },
+      "arrivalCondition": {
+        "GOOD": "Buena",
+        "INJURED": "Lesionado",
+        "DEAD": "Muerto"
+      },
+      "stunning": {
+        "CAPTIVE_BOLT": "Perno cautivo",
+        "ELECTRICAL": "Eléctrico"
+      },
+      "grade": {
+        "SUPREMA": "México Suprema",
+        "SELECTA": "México Selecta",
+        "ESTANDAR": "México Estándar",
+        "COMERCIAL": "México Comercial",
+        "FUERA_DE_CLASIFICACION": "Fuera de clasificación"
+      },
+      "fatCover": {
+        "NONE": "Sin cobertura",
+        "THIN": "Delgada",
+        "MEDIUM": "Media",
+        "THICK": "Gruesa"
+      },
+      "packageType": {
+        "VACUUM": "Al vacío",
+        "TRAY": "Charola",
+        "MAP": "Atmósfera modificada",
+        "BULK": "Granel"
+      },
+      "cut": {
+        "RIBEYE": "Rib eye",
+        "SIRLOIN": "Sirloin",
+        "T_BONE": "T-bone",
+        "TENDERLOIN": "Filete",
+        "NEW_YORK": "New York",
+        "PICANHA": "Picaña",
+        "FLANK_INSIDE": "Arrachera inside",
+        "FLANK_OUTSIDE": "Arrachera outside",
+        "SKIRT": "Falda",
+        "BRISKET": "Pecho (brisket)",
+        "SHORT_RIB": "Short rib",
+        "CHUCK": "Aguja",
+        "SHOULDER_CLOD": "Espaldilla",
+        "ROUND_TOP": "Pulpa negra",
+        "ROUND_BOTTOM": "Pulpa contra",
+        "EYE_OF_ROUND": "Cuete",
+        "KNUCKLE": "Pulpa bola",
+        "SHANK": "Chambarete",
+        "NECK": "Pescuezo",
+        "OXTAIL": "Rabo",
+        "GROUND": "Molida",
+        "CARCASS_HALF": "Media canal"
+      }
+    },
+    "forms": {
+      "ANIMAL_REGISTERED": {
+        "title": "Alta del animal",
+        "description": "Bloque génesis: arete, raza, sexo y nacimiento."
+      },
+      "FEATURES_RECORDED": {
+        "title": "Características",
+        "description": "Peso, condición corporal y pelaje.",
+        "fields": {
+          "weightKg": "Peso",
+          "bodyCondition": "Condición corporal (1–9)",
+          "coat": "Pelaje",
+          "notes": "Observaciones"
+        }
+      },
+      "FEEDING": {
+        "title": "Alimentación",
+        "description": "Alimento consumido en un periodo.",
+        "fields": {
+          "feedType": "Tipo",
+          "product": "Producto",
+          "quantityKg": "Cantidad",
+          "periodStart": "Desde",
+          "periodEnd": "Hasta",
+          "supplier": "Proveedor"
+        }
+      },
+      "WEIGHING": {
+        "title": "Pesaje",
+        "description": "Registro de peso vivo.",
+        "fields": {
+          "weightKg": "Peso",
+          "method": "Método"
+        }
+      },
+      "VACCINATION": {
+        "title": "Vacunación",
+        "description": "Vacuna aplicada por médico veterinario.",
+        "fields": {
+          "vaccine": "Vacuna",
+          "batch": "Lote",
+          "doseMl": "Dosis",
+          "route": "Vía",
+          "vetLicense": "Cédula del MVZ",
+          "nextDoseDate": "Siguiente dosis"
+        }
+      },
+      "TREATMENT": {
+        "title": "Tratamiento",
+        "description": "Fármaco con periodo de retiro: bloquea el sacrificio hasta cumplirse.",
+        "fields": {
+          "diagnosis": "Diagnóstico",
+          "drug": "Fármaco",
+          "doseMl": "Dosis",
+          "route": "Vía",
+          "durationDays": "Duración",
+          "withdrawalDays": "Retiro",
+          "vetLicense": "Cédula del MVZ"
+        }
+      },
+      "TRANSPORT_PICKUP": {
+        "title": "Recolección",
+        "description": "Salida con guía de movilización.",
+        "fields": {
+          "origin": "Origen",
+          "destination": "Destino",
+          "movementPermit": "Guía REEMO",
+          "plate": "Placas",
+          "driver": "Conductor",
+          "temperatureC": "Temperatura"
+        }
+      },
+      "TRANSPORT_DELIVERY": {
+        "title": "Entrega",
+        "description": "Llegada y traspaso de custodia.",
+        "fields": {
+          "receiverOrganizationId": "Recibe",
+          "arrivalCondition": "Condición a la llegada",
+          "temperatureC": "Temperatura",
+          "notes": "Observaciones"
+        }
+      },
+      "SLAUGHTER": {
+        "title": "Sacrificio",
+        "description": "Sacrificio humanitario bajo inspección TIF.",
+        "fields": {
+          "tifNumber": "Número TIF",
+          "inspector": "Inspector",
+          "liveWeightKg": "Peso vivo",
+          "stunning": "Insensibilización",
+          "slaughteredAt": "Fecha de sacrificio"
+        }
+      },
+      "CARCASS_GRADING": {
+        "title": "Canal",
+        "description": "Peso, clasificación NMX y pH de la canal.",
+        "fields": {
+          "carcassWeightKg": "Peso de canal",
+          "grade": "Clasificación",
+          "fatCover": "Cobertura de grasa",
+          "ph": "pH",
+          "temperatureC": "Temperatura"
+        }
+      },
+      "CUTTING": {
+        "title": "Corte",
+        "description": "Registro de un corte primario o secundario.",
+        "fields": {
+          "cut": "Corte",
+          "weightKg": "Peso"
+        }
+      },
+      "DEBONING": {
+        "title": "Deshuese",
+        "description": "Entrada y hueso retirado.",
+        "fields": {
+          "inputKg": "Entrada",
+          "boneKg": "Hueso"
+        }
+      },
+      "MEAT_YIELD": {
+        "title": "Rendimiento cárnico",
+        "description": "Carne aprovechable sobre la entrada.",
+        "fields": {
+          "inputKg": "Entrada",
+          "outputKg": "Salida"
+        }
+      },
+      "INJECTION": {
+        "title": "Inyección",
+        "description": "Salmuera o solución aplicada.",
+        "fields": {
+          "solution": "Solución",
+          "percent": "Porcentaje"
+        }
+      },
+      "PACKAGING": {
+        "title": "Empaque",
+        "description": "Genera un código QR público por empaque.",
+        "fields": {
+          "cut": "Corte",
+          "packageType": "Tipo de empaque",
+          "units": "Piezas",
+          "weightKg": "Peso",
+          "expiresAt": "Caducidad"
+        }
+      },
+      "RECEPTION": {
+        "title": "Recepción",
+        "description": "Recepción en planta o tienda.",
+        "fields": {
+          "receivedWeightKg": "Peso recibido",
+          "temperatureC": "Temperatura",
+          "sealIntact": "Sello íntegro"
+        }
+      },
+      "COLD_STORAGE": {
+        "title": "Almacenamiento",
+        "description": "Cámara fría: máx. 4 °C.",
+        "fields": {
+          "chamber": "Cámara",
+          "temperatureC": "Temperatura",
+          "enteredAt": "Entrada",
+          "exitedAt": "Salida"
+        }
+      },
+      "DISPATCH": {
+        "title": "Salida",
+        "description": "Envío y traspaso de custodia a la siguiente etapa.",
+        "fields": {
+          "receiverOrganizationId": "Recibe",
+          "plate": "Placas",
+          "sealNumber": "Sello",
+          "temperatureC": "Temperatura"
+        }
+      },
+      "DISPLAY": {
+        "title": "Exhibición",
+        "description": "Producto en vitrina.",
+        "fields": {
+          "displayCase": "Vitrina",
+          "temperatureC": "Temperatura"
+        }
+      },
+      "SALE": {
+        "title": "Venta",
+        "description": "Venta al consumidor: cierra la historia.",
+        "fields": {
+          "receipt": "Ticket",
+          "units": "Piezas",
+          "soldAt": "Fecha de venta"
+        }
+      }
+    }
+  }
+}

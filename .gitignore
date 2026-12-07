@@ -30,3 +30,13 @@ yarn-error.log*
 .env
 # vercel
 .vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# anchor / rust
+blockchain/target
+blockchain/.anchor
+blockchain/node_modules
+blockchain/test-ledger

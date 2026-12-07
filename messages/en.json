@@ -1,0 +1,717 @@
+{
+  "Meta": {
+    "title": "Tlachia — Cattle traceability on blockchain",
+    "description": "From ranch to shelf: every supply-chain event, chained with sha256 and anchored on Solana."
+  },
+  "NotFound": {
+    "title": "We couldn't find this page",
+    "description": "The link may be broken or the page no longer exists.",
+    "cta": "Back home"
+  },
+  "Common": {
+    "loading": "Loading…",
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "create": "Create",
+      "close": "Close",
+      "copy": "Copy",
+      "back": "Back"
+    },
+    "pagination": {
+      "range": "{from}–{to} of {total}",
+      "page": "{page} / {pages}",
+      "pageSize": "Rows per page",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "codes": {
+        "UNAUTHORIZED": "Sign in to continue.",
+        "FORBIDDEN": "You don't have permission for this action.",
+        "NOT_FOUND": "Not found.",
+        "VALIDATION_ERROR": "Check the form data.",
+        "CONFLICT": "The record already exists or changed.",
+        "INTERNAL_ERROR": "Internal error. Try again later.",
+        "UNKNOWN_ERROR": "Unexpected error.",
+        "TRACE_EVENT_NOT_ALLOWED": "This event doesn't apply to the current stage.",
+        "TRACE_RULE_VIOLATION": "The event violates a compliance rule",
+        "TRACE_CONCURRENT_MODIFICATION": "Someone recorded an event at the same time. Retry.",
+        "TRACE_EAR_TAG_TAKEN": "That ear tag is already registered.",
+        "TRACE_ANIMAL_CLOSED": "The product was sold; its history is closed.",
+        "TRACE_RECEIVER_NOT_FOUND": "Receiving organization not found.",
+        "AUTH_EMAIL_TAKEN": "That email already has an account.",
+        "ORG_SLUG_TAKEN": "That identifier already exists.",
+        "ORG_MEMBER_NOT_FOUND": "No account with that email.",
+        "ORG_LAST_OWNER": "The organization needs at least one owner.",
+        "CHAIN_UNAVAILABLE": "Blockchain not configured."
+      }
+    }
+  },
+  "Shell": {
+    "navLabel": "Navigation",
+    "toggleSidebar": "Toggle sidebar (⌘B)",
+    "nav": {
+      "overview": "Overview",
+      "animals": "Animals",
+      "events": "Events",
+      "organization": "Organization",
+      "scan": "Scan"
+    },
+    "ledgerOnline": "Ledger online · sha256 → Solana",
+    "theme": "Theme",
+    "language": "Language",
+    "signOut": "Sign out"
+  },
+  "Overview": {
+    "title": "Overview",
+    "description": "Last {days} days of your supply chain.",
+    "cta": "Register animal",
+    "kpis": {
+      "custody": "In custody",
+      "custodyDetail": "{total} visible in your chain",
+      "events": "Events",
+      "flagged": "Flagged",
+      "anchored": "Anchored on Solana",
+      "anchoredDetail": "{pending} pending · {failed} failed"
+    },
+    "hints": {
+      "custody": "Animals currently in your organization's custody. Source: Animals.",
+      "events": "Events recorded by your organization in the period. Source: Events.",
+      "flagged": "Events with compliance flags (cold chain, withdrawal, yield). Source: Events › flags.",
+      "anchored": "Share of events whose hash is already in the Solana Asset account.",
+      "activity": "Events per day; dots mark flags.",
+      "herd": "Animals visible to you by current stage."
+    },
+    "activity": {
+      "title": "Activity",
+      "description": "Events recorded per day",
+      "empty": "No events in this period."
+    },
+    "herd": {
+      "title": "Herd by stage"
+    },
+    "recent": {
+      "title": "Latest events",
+      "all": "View all",
+      "empty": "Register your first animal to start the chain."
+    }
+  },
+  "Animals": {
+    "title": "Animals",
+    "search": "Search by ear tag or breed…",
+    "filters": {
+      "stage": "Stage",
+      "anchor": "Anchoring"
+    },
+    "actions": {
+      "create": "Register animal"
+    },
+    "table": {
+      "earTag": "Ear tag",
+      "breed": "Breed",
+      "stage": "Stage",
+      "custodian": "Custodian",
+      "events": "Events",
+      "anchor": "Blockchain",
+      "updated": "Updated"
+    },
+    "empty": {
+      "title": "No animals yet",
+      "description": "Register the first ear tag to start its history."
+    },
+    "emptyFiltered": {
+      "title": "No results",
+      "description": "Try other filters or clear the search."
+    },
+    "create": {
+      "title": "Register animal",
+      "description": "Creates the genesis block of its chain.",
+      "submit": "Register",
+      "success": "Animal registered",
+      "fields": {
+        "earTag": "Ear tag (SINIIGA)",
+        "breed": "Breed",
+        "sex": "Sex",
+        "birthDate": "Birth date"
+      },
+      "hints": {
+        "earTag": "10 SINIIGA digits or 6–20 alphanumerics."
+      }
+    },
+    "detail": {
+      "back": "Animals",
+      "born": "born {date}",
+      "record": "Record event",
+      "timeline": "History",
+      "timelineDescription": "{count, plural, one {# chained event} other {# chained events}}",
+      "noEvents": "No events.",
+      "summary": "Summary",
+      "custodian": "Custodian",
+      "origin": "Origin",
+      "registered": "Registered",
+      "events": "Events",
+      "anchor": "Blockchain",
+      "head": "Head",
+      "qr": "QR code",
+      "qrDescription": "Public traceability link.",
+      "openPublic": "Open public view",
+      "packages": "Packages"
+    }
+  },
+  "Events": {
+    "title": "Events",
+    "search": "Ear tag, hash or organization…",
+    "filters": {
+      "module": "Module",
+      "anchor": "Anchoring",
+      "flagged": "Flags",
+      "flaggedOnly": "Flagged only"
+    },
+    "table": {
+      "event": "Event",
+      "animal": "Animal",
+      "stage": "Stage",
+      "organization": "Organization",
+      "flags": "Flags",
+      "anchor": "Blockchain",
+      "occurredAt": "Date"
+    },
+    "empty": {
+      "title": "The ledger is empty",
+      "description": "Events you record will appear here, chained."
+    },
+    "emptyFiltered": "No events match the filters."
+  },
+  "Composer": {
+    "title": "Record event",
+    "description": "Choose the module and event type.",
+    "none": "No events available at this stage.",
+    "occurredAt": "Event date and time",
+    "preview": "Preview",
+    "handoff": "transfers custody",
+    "blocked": "Cannot be recorded",
+    "change": "Change type",
+    "submit": "Record and chain",
+    "success": "{title} chained"
+  },
+  "Organization": {
+    "members": {
+      "title": "Members",
+      "description": "Who can record events on behalf of your organization.",
+      "add": "Add member",
+      "addDescription": "The person must have a Tlachia account.",
+      "email": "Email",
+      "role": "Role",
+      "remove": "Remove",
+      "you": "You",
+      "added": "Member added",
+      "updated": "Role updated",
+      "removed": "Member removed"
+    }
+  },
+  "Scan": {
+    "title": "Verify your product",
+    "description": "Scan the package QR or type the code.",
+    "start": "Start camera",
+    "unsupported": "Camera not supported",
+    "manual": "TL-XXXX-XXXX or ear tag",
+    "go": "View"
+  },
+  "Auth": {
+    "quote": "“What can't be verified can't be trusted.”",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "password": "Password",
+      "organizationName": "Organization name",
+      "organizationKind": "Type",
+      "registryKey": "Official key"
+    },
+    "hints": {
+      "password": "At least 8 characters."
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Access your organization's panel.",
+      "submit": "Sign in",
+      "failed": "Wrong email or password.",
+      "noAccount": "No account?",
+      "signup": "Create one"
+    },
+    "signup": {
+      "title": "Create account",
+      "description": "Your organization is a link in the chain.",
+      "you": "You",
+      "organization": "Organization",
+      "submit": "Create account",
+      "haveAccount": "Have an account?",
+      "login": "Sign in"
+    }
+  },
+  "PublicTrace": {
+    "eyebrow": "Verified traceability",
+    "scanAnother": "Scan another",
+    "notFound": "No product with code {code}.",
+    "expires": "expires {date}",
+    "history": "History · {count} events",
+    "privacy": "Personal data (drivers, vets, plates) is hidden but is part of the verified hash."
+  },
+  "Landing": {
+    "nav": {
+      "modules": "Modules",
+      "chain": "Blockchain",
+      "verify": "Verify",
+      "contact": "Contact",
+      "login": "Sign in",
+      "start": "Get started"
+    },
+    "hero": {
+      "eyebrow": "Cattle traceability · Solana",
+      "title": "Every cut, with its history proven.",
+      "subtitle": "From ear tag to shelf: record every supply-chain stage and anchor it on blockchain. Anyone can verify it with a QR.",
+      "primary": "Get started",
+      "secondary": "Verify a product"
+    },
+    "modules": {
+      "eyebrow": "Modules",
+      "title": "Six stages, one ledger.",
+      "description": "Each stage has its own forms, compliance rules and custody hand-off between organizations.",
+      "items": {
+        "REGISTRATION": "SINIIGA ear-tag registration, breed, sex, UPP origin and features.",
+        "BREEDING": "Feeding, weighing, vaccines and treatments with withdrawal periods.",
+        "TRANSPORT": "Movement permit, vehicle, temperature and arrival condition.",
+        "SLAUGHTER": "TIF slaughter, carcass grading, pH and cold storage.",
+        "PROCESSING": "Cuts, deboning, meat yield, injection and QR packaging.",
+        "RETAIL": "Reception, display and sale to the end consumer."
+      }
+    },
+    "chain": {
+      "eyebrow": "Blockchain",
+      "title": "One hash chain per animal.",
+      "description": "Full data lives in PostgreSQL and only the chain head on Solana: constant cost, privacy preserved, tampering impossible to hide.",
+      "steps": {
+        "record": {
+          "title": "Record",
+          "body": "Forms validated with business rules: drug withdrawal, cold chain, yield."
+        },
+        "hash": {
+          "title": "Chain",
+          "body": "Each event is canonically serialized and chained to the previous one with sha256."
+        },
+        "anchor": {
+          "title": "Anchor",
+          "body": "An Anchor program on Solana updates the per-animal head; ordering is enforced by index."
+        }
+      }
+    },
+    "verify": {
+      "eyebrow": "Verify",
+      "title": "Ask the meat where it comes from.",
+      "description": "Type the package code or ear tag. Your browser recomputes the chain and compares it with Solana.",
+      "placeholder": "TL-XXXX-XXXX",
+      "submit": "Verify"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Connect your supply chain.",
+      "description": "Ranches, TIF slaughterhouses, packers and retail. Tell us about your operation.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "country": "Country",
+        "message": "Message",
+        "terms": "I accept the privacy notice."
+      },
+      "submit": "Send",
+      "sent": "Thanks. We'll reply soon.",
+      "newsletter": {
+        "placeholder": "you@email.com",
+        "submit": "Subscribe",
+        "done": "Subscribed"
+      }
+    },
+    "footer": {
+      "tagline": "Tlachia — “to observe” in Nahuatl."
+    }
+  },
+  "Trace": {
+    "stages": {
+      "REGISTRATION": "Registration",
+      "BREEDING": "Breeding",
+      "TRANSPORT": "Transport",
+      "SLAUGHTER": "Slaughter",
+      "PROCESSING": "Processing",
+      "RETAIL": "Retail",
+      "SOLD": "Sold"
+    },
+    "modules": {
+      "registry": "Registry",
+      "breeding": "Breeding",
+      "health": "Health",
+      "transport": "Transport",
+      "slaughter": "Slaughterhouse",
+      "processing": "Processing",
+      "logistics": "Cold logistics",
+      "retail": "Retail"
+    },
+    "anchor": {
+      "PENDING": "Pending",
+      "ANCHORED": "Anchored",
+      "FAILED": "Failed",
+      "SKIPPED": "Skipped"
+    },
+    "sex": {
+      "MALE": "Male",
+      "FEMALE": "Female"
+    },
+    "orgKinds": {
+      "RANCH": "Ranch",
+      "TRANSPORT": "Carrier",
+      "SLAUGHTERHOUSE": "Slaughterhouse",
+      "PACKER": "Packer",
+      "RETAIL": "Retail",
+      "REGULATOR": "Regulator"
+    },
+    "roles": {
+      "OWNER": "Owner",
+      "ADMIN": "Admin",
+      "OPERATOR": "Operator",
+      "AUDITOR": "Auditor"
+    },
+    "units": {
+      "kg": "kg",
+      "celsius": "°C",
+      "ml": "ml",
+      "percent": "%",
+      "ph": "pH",
+      "days": "days",
+      "units": "units"
+    },
+    "common": {
+      "yes": "Yes",
+      "no": "No",
+      "optional": "optional",
+      "choose": "Choose…",
+      "choosePartner": "Choose organization…",
+      "partner": "Chain partner",
+      "payload": {
+        "earTag": "Ear tag",
+        "breed": "Breed",
+        "sex": "Sex",
+        "birthDate": "Birth date"
+      }
+    },
+    "verify": {
+      "title": "Integrity check",
+      "verified": "Integrity verified",
+      "replay": "Chain recomputed in your browser ({count} hashes)",
+      "onChain": "Solana head matches · {anchored} of {total} events anchored",
+      "notAnchored": "Not anchored on Solana yet",
+      "chainOff": "Blockchain not configured in this environment"
+    },
+    "validation": {
+      "INVALID": "Invalid value",
+      "REQUIRED": "Required",
+      "INVALID_EAR_TAG": "Invalid ear tag",
+      "INVALID_DATE": "Invalid date",
+      "INVALID_DATETIME": "Invalid date-time",
+      "FUTURE_DATE": "Cannot be in the future",
+      "FUTURE_DATETIME": "Cannot be in the future",
+      "PERIOD_END_BEFORE_START": "End is before start",
+      "BONE_EXCEEDS_INPUT": "Bone cannot exceed input",
+      "OUTPUT_EXCEEDS_INPUT": "Output cannot exceed input",
+      "EXIT_BEFORE_ENTRY": "Exit is before entry"
+    },
+    "rules": {
+      "errors": {
+        "ALREADY_SLAUGHTERED": "Animal already slaughtered",
+        "NOT_SLAUGHTERED": "Record the slaughter first",
+        "WITHDRAWAL_PERIOD_ACTIVE": "Drug withdrawal period still active",
+        "DEAD_ANIMAL_CANNOT_ENTER_FOOD_CHAIN": "A dead animal cannot enter the food chain",
+        "CARCASS_EXCEEDS_LIVE_WEIGHT": "Carcass weighs more than the live animal",
+        "RECEIVER_KIND_NOT_ALLOWED": "That organization type can't receive at this stage",
+        "RECEIVER_IS_CUSTODIAN": "Receiver is already the custodian"
+      },
+      "flags": {
+        "COLD_CHAIN_BREACH": "Cold-chain breach",
+        "HEAT_STRESS": "Heat stress",
+        "ANIMAL_INJURED": "Animal injured",
+        "DEAD_ON_ARRIVAL": "Dead on arrival",
+        "LOW_YIELD": "Low yield",
+        "LOW_DRESSING": "Low dressing",
+        "SEAL_BROKEN": "Seal broken"
+      }
+    },
+    "options": {
+      "feedType": {
+        "PASTURE": "Pasture",
+        "FORAGE": "Forage",
+        "SILAGE": "Silage",
+        "CONCENTRATE": "Concentrate",
+        "MIXED": "Mixed ration"
+      },
+      "weighMethod": {
+        "SCALE": "Scale",
+        "TAPE": "Weigh tape"
+      },
+      "route": {
+        "IM": "Intramuscular",
+        "SC": "Subcutaneous",
+        "ID": "Intradermal",
+        "ORAL": "Oral",
+        "NASAL": "Intranasal",
+        "TOPICAL": "Topical"
+      },
+      "arrivalCondition": {
+        "GOOD": "Good",
+        "INJURED": "Injured",
+        "DEAD": "Dead"
+      },
+      "stunning": {
+        "CAPTIVE_BOLT": "Captive bolt",
+        "ELECTRICAL": "Electrical"
+      },
+      "grade": {
+        "SUPREMA": "Mexico Supreme",
+        "SELECTA": "Mexico Select",
+        "ESTANDAR": "Mexico Standard",
+        "COMERCIAL": "Mexico Commercial",
+        "FUERA_DE_CLASIFICACION": "Ungraded"
+      },
+      "fatCover": {
+        "NONE": "None",
+        "THIN": "Thin",
+        "MEDIUM": "Medium",
+        "THICK": "Thick"
+      },
+      "packageType": {
+        "VACUUM": "Vacuum",
+        "TRAY": "Tray",
+        "MAP": "Modified atmosphere",
+        "BULK": "Bulk"
+      },
+      "cut": {
+        "RIBEYE": "Ribeye",
+        "SIRLOIN": "Sirloin",
+        "T_BONE": "T-bone",
+        "TENDERLOIN": "Tenderloin",
+        "NEW_YORK": "New York strip",
+        "PICANHA": "Picanha",
+        "FLANK_INSIDE": "Inside skirt",
+        "FLANK_OUTSIDE": "Outside skirt",
+        "SKIRT": "Flank",
+        "BRISKET": "Brisket",
+        "SHORT_RIB": "Short rib",
+        "CHUCK": "Chuck",
+        "SHOULDER_CLOD": "Shoulder clod",
+        "ROUND_TOP": "Top round",
+        "ROUND_BOTTOM": "Bottom round",
+        "EYE_OF_ROUND": "Eye of round",
+        "KNUCKLE": "Knuckle",
+        "SHANK": "Shank",
+        "NECK": "Neck",
+        "OXTAIL": "Oxtail",
+        "GROUND": "Ground beef",
+        "CARCASS_HALF": "Half carcass"
+      }
+    },
+    "forms": {
+      "ANIMAL_REGISTERED": {
+        "title": "Animal registered",
+        "description": "Genesis block: ear tag, breed, sex and birth."
+      },
+      "FEATURES_RECORDED": {
+        "title": "Features",
+        "description": "Weight, body condition and coat.",
+        "fields": {
+          "weightKg": "Weight",
+          "bodyCondition": "Body condition (1–9)",
+          "coat": "Coat",
+          "notes": "Notes"
+        }
+      },
+      "FEEDING": {
+        "title": "Feeding",
+        "description": "Feed consumed over a period.",
+        "fields": {
+          "feedType": "Type",
+          "product": "Product",
+          "quantityKg": "Quantity",
+          "periodStart": "From",
+          "periodEnd": "To",
+          "supplier": "Supplier"
+        }
+      },
+      "WEIGHING": {
+        "title": "Weighing",
+        "description": "Live-weight record.",
+        "fields": {
+          "weightKg": "Weight",
+          "method": "Method"
+        }
+      },
+      "VACCINATION": {
+        "title": "Vaccination",
+        "description": "Vaccine applied by a veterinarian.",
+        "fields": {
+          "vaccine": "Vaccine",
+          "batch": "Batch",
+          "doseMl": "Dose",
+          "route": "Route",
+          "vetLicense": "Vet license",
+          "nextDoseDate": "Next dose"
+        }
+      },
+      "TREATMENT": {
+        "title": "Treatment",
+        "description": "Drug with withdrawal period: blocks slaughter until it ends.",
+        "fields": {
+          "diagnosis": "Diagnosis",
+          "drug": "Drug",
+          "doseMl": "Dose",
+          "route": "Route",
+          "durationDays": "Duration",
+          "withdrawalDays": "Withdrawal",
+          "vetLicense": "Vet license"
+        }
+      },
+      "TRANSPORT_PICKUP": {
+        "title": "Pickup",
+        "description": "Departure with movement permit.",
+        "fields": {
+          "origin": "Origin",
+          "destination": "Destination",
+          "movementPermit": "Movement permit",
+          "plate": "Plate",
+          "driver": "Driver",
+          "temperatureC": "Temperature"
+        }
+      },
+      "TRANSPORT_DELIVERY": {
+        "title": "Delivery",
+        "description": "Arrival and custody hand-off.",
+        "fields": {
+          "receiverOrganizationId": "Receiver",
+          "arrivalCondition": "Arrival condition",
+          "temperatureC": "Temperature",
+          "notes": "Notes"
+        }
+      },
+      "SLAUGHTER": {
+        "title": "Slaughter",
+        "description": "Humane slaughter under TIF inspection.",
+        "fields": {
+          "tifNumber": "TIF number",
+          "inspector": "Inspector",
+          "liveWeightKg": "Live weight",
+          "stunning": "Stunning",
+          "slaughteredAt": "Slaughtered at"
+        }
+      },
+      "CARCASS_GRADING": {
+        "title": "Carcass",
+        "description": "Carcass weight, NMX grade and pH.",
+        "fields": {
+          "carcassWeightKg": "Carcass weight",
+          "grade": "Grade",
+          "fatCover": "Fat cover",
+          "ph": "pH",
+          "temperatureC": "Temperature"
+        }
+      },
+      "CUTTING": {
+        "title": "Cutting",
+        "description": "Primal or sub-primal cut record.",
+        "fields": {
+          "cut": "Cut",
+          "weightKg": "Weight"
+        }
+      },
+      "DEBONING": {
+        "title": "Deboning",
+        "description": "Input and bone removed.",
+        "fields": {
+          "inputKg": "Input",
+          "boneKg": "Bone"
+        }
+      },
+      "MEAT_YIELD": {
+        "title": "Meat yield",
+        "description": "Usable meat over input.",
+        "fields": {
+          "inputKg": "Input",
+          "outputKg": "Output"
+        }
+      },
+      "INJECTION": {
+        "title": "Injection",
+        "description": "Brine or solution applied.",
+        "fields": {
+          "solution": "Solution",
+          "percent": "Percent"
+        }
+      },
+      "PACKAGING": {
+        "title": "Packaging",
+        "description": "Creates a public QR code per package.",
+        "fields": {
+          "cut": "Cut",
+          "packageType": "Package type",
+          "units": "Units",
+          "weightKg": "Weight",
+          "expiresAt": "Expiry"
+        }
+      },
+      "RECEPTION": {
+        "title": "Reception",
+        "description": "Reception at plant or store.",
+        "fields": {
+          "receivedWeightKg": "Received weight",
+          "temperatureC": "Temperature",
+          "sealIntact": "Seal intact"
+        }
+      },
+      "COLD_STORAGE": {
+        "title": "Cold storage",
+        "description": "Cold room: max 4 °C.",
+        "fields": {
+          "chamber": "Chamber",
+          "temperatureC": "Temperature",
+          "enteredAt": "Entered",
+          "exitedAt": "Exited"
+        }
+      },
+      "DISPATCH": {
+        "title": "Dispatch",
+        "description": "Shipment and custody hand-off to the next stage.",
+        "fields": {
+          "receiverOrganizationId": "Receiver",
+          "plate": "Plate",
+          "sealNumber": "Seal",
+          "temperatureC": "Temperature"
+        }
+      },
+      "DISPLAY": {
+        "title": "Display",
+        "description": "Product on display.",
+        "fields": {
+          "displayCase": "Display case",
+          "temperatureC": "Temperature"
+        }
+      },
+      "SALE": {
+        "title": "Sale",
+        "description": "Consumer sale: closes the history.",
+        "fields": {
+          "receipt": "Receipt",
+          "units": "Units",
+          "soldAt": "Sold at"
+        }
+      }
+    }
+  }
+}
